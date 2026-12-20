@@ -1,4 +1,4 @@
-const CACHE = 'lekol-ti-kreyol-v2';
+const CACHE = 'lekol-ti-kreyol-v3';
 const CORE = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tifi.png','./tigason.png','./ep1_poster.jpg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); }));

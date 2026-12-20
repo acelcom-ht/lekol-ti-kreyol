@@ -101,8 +101,10 @@ footer b{color:#334155}
 .price .usd{font-size:15px;color:#64748b;margin-left:6px;letter-spacing:0}
 .once{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:12.5px;font-weight:900}
 .perks{list-style:none;margin:14px auto 16px;padding:0;display:inline-flex;flex-direction:column;gap:7px;text-align:left;font-size:13.5px;font-weight:700;color:#334155}
-.pay-methods{display:grid;gap:9px}
-.pay-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:2px solid #E2E8F0;border-radius:16px;background:#fff;color:#0B1B3A;font-size:15px;font-weight:900;cursor:pointer}
+.pay-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pay-btn{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:11px 10px;border:2px solid #E2E8F0;border-radius:14px;background:#fff;color:#0B1B3A;font-size:13.5px;font-weight:900;cursor:pointer;text-align:left;line-height:1.1}
+.pm-ic{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;color:#fff;background:#334155;flex-shrink:0}
+.pm-zelle{background:#6D1ED4}.pm-paypal{background:#003087}.pm-cash{background:#00A650}.pm-venmo{background:#008CFF}.pm-wise{background:#9FE870;color:#0B1B3A}.pm-apple{background:#111}.pm-google{background:#1A73E8}.pm-card{background:#F59E0B;font-size:13px}.pm-moncash{background:#D81B3C}.pm-natcash{background:#159947}
 .pay-btn:active{background:#F1F5F9}
 .pay-note{margin:12px 0 0;min-height:18px;font-size:12px;line-height:1.45;color:#64748b}
 .demo-link{margin-top:10px;border:none;background:none;color:#0284C7;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer}
@@ -204,11 +206,18 @@ footer b{color:#334155}
       <li>✓ Nouvo leson chak semèn</li>
     </ul>
     <div class="pay-methods">
-      <button type="button" class="pay-btn" data-pay="MonCash"><span>📱</span>MonCash</button>
-      <button type="button" class="pay-btn" data-pay="NatCash"><span>💚</span>NatCash</button>
-      <button type="button" class="pay-btn" data-pay="Kat bankè"><span>💳</span>Kat bankè</button>
+      <button type="button" class="pay-btn" data-pay="Zelle"><span class="pm-ic pm-zelle">Z</span>Zelle</button>
+      <button type="button" class="pay-btn" data-pay="PayPal"><span class="pm-ic pm-paypal">P</span>PayPal</button>
+      <button type="button" class="pay-btn" data-pay="Cash App"><span class="pm-ic pm-cash">$</span>Cash App</button>
+      <button type="button" class="pay-btn" data-pay="Venmo"><span class="pm-ic pm-venmo">V</span>Venmo</button>
+      <button type="button" class="pay-btn" data-pay="Wise"><span class="pm-ic pm-wise">W</span>Wise</button>
+      <button type="button" class="pay-btn" data-pay="Apple Pay"><span class="pm-ic pm-apple">A</span>Apple Pay</button>
+      <button type="button" class="pay-btn" data-pay="Google Pay"><span class="pm-ic pm-google">G</span>Google Pay</button>
+      <button type="button" class="pay-btn" data-pay="Kat bankè"><span class="pm-ic pm-card">💳</span>Kat bankè</button>
+      <button type="button" class="pay-btn" data-pay="MonCash"><span class="pm-ic pm-moncash">M</span>MonCash</button>
+      <button type="button" class="pay-btn" data-pay="NatCash"><span class="pm-ic pm-natcash">N</span>NatCash</button>
     </div>
-    <p class="pay-note" id="payNote">Chwazi yon metòd peman pou kontinye.</p>
+    <p class="pay-note" id="payNote">Chwazi yon metòd peman pou wè enstriksyon yo.</p>
     <button type="button" class="demo-link" id="demoUnlock">Mòd demo : debloke tout leson yo</button>
   </div>
 </div>
@@ -329,7 +338,7 @@ footer b{color:#334155}
     var ctx = $("#payContext");
     if(name){ ctx.innerHTML = 'Pou gen aksè ak <b>' + name + '</b> ak tout lòt leson yo. Yon sèl peman, aksè pou tout tan.'; }
     else { ctx.innerHTML = 'Aprann san limit sou telefòn oswa tablèt la. Tout videyo yo louvri pou tout tan.'; }
-    payNote.innerHTML = (paid ? '✅ Ou deja gen tout leson yo nan mòd demo a.' : 'Chwazi yon metòd peman pou kontinye.');
+    payNote.innerHTML = (paid ? '✅ Ou deja gen tout leson yo nan mòd demo a.' : 'Chwazi yon metòd peman pou wè enstriksyon yo.');
     openModal("payModal");
   }
   $("#openPay").addEventListener("click", function(){ openPay(""); });
@@ -338,7 +347,7 @@ footer b{color:#334155}
   $$("[data-pay]").forEach(function(b){
     b.addEventListener("click", function(){
       var m = b.getAttribute("data-pay");
-      payNote.innerHTML = '💳 <b>' + m + '</b> : peman an ap aktive nan vèsyon final la. Sa a se yon vèsyon demo — pa gen okenn peman reyèl.';
+      payNote.innerHTML = '<b>' + m + '</b> : peman ak ' + m + ' ap aktif byento. Kont lan ap parèt isit la. Pou kounye a, peze « Mòd demo » pou debloke tout leson yo.';
     });
   });
   $("#demoUnlock").addEventListener("click", function(){
