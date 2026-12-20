@@ -1,4 +1,4 @@
-const CACHE = 'lekol-ti-kreyol-v1';
+const CACHE = 'lekol-ti-kreyol-v2';
 const CORE = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./tifi.png','./tigason.png','./ep1_poster.jpg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); }));
@@ -13,10 +13,23 @@ self.addEventListener('fetch', function(e){
   var url = new URL(e.request.url);
   if(url.origin !== location.origin) return;
   if(url.pathname.indexOf('ep1_small') !== -1) return; // video: toujou depi rezo a
-  e.respondWith(
-    caches.match(e.request).then(function(hit){ return hit || fetch(e.request).then(function(res){
+
+  // Navigasyon: network-first, cache fallback — konsa mizajou yo parèt touswit.
+  if(e.request.mode === 'navigate'){
+    e.respondWith(
+      fetch(e.request).then(function(res){
+        if(res && res.ok){ var copy = res.clone(); caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){}); }
+        return res;
+      }).catch(function(){ return caches.match('./index.html'); })
+    );
+    return;
+  }
+
+  // Lòt fichye: cache-first, epi mete nan cache si sa ede.
+  e.respondWith(caches.match(e.request).then(function(hit){
+    return hit || fetch(e.request).then(function(res){
       if(res && res.ok){ var copy = res.clone(); caches.open(CACHE).then(function(c){ c.put(e.request, copy); }).catch(function(){}); }
       return res;
-    }).catch(function(){ return e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error(); }); })
-  );
+    }).catch(function(){ return Response.error(); });
+  }));
 });
