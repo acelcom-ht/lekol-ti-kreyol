@@ -1,0 +1,33 @@
+{
+  "name": "Lekòl Ti Kreyòl — Aprann Kreyòl nan plezi",
+  "short_name": "Lekòl Ti Kreyòl",
+  "description": "Videyo edikatif pou timoun ki pale kreyòl ayisyen: alfabè, chif, jou ak semèn, fwi, legim ak plis ankò.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8F7FF",
+  "theme_color": "#38BDF8",
+  "lang": "ht",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

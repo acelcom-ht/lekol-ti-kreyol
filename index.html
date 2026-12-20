@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lekòl Ti Kreyòl — Aprann Kreyòl nan plezi</title>
+<meta name="description" content="Lekòl Ti Kreyòl: videyo edikatif pou timoun ki pale kreyòl ayisyen. Alfabè, chif, jou ak semèn, fwi, legim ak plis ankò.">
+<meta name="theme-color" content="#38BDF8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lekòl Ti Kreyòl">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;color:#0B1B3A;background:#E8F7FF;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#8FDBFF 0%,#D9F3FF 22%,#FFF8E6 50%,#FFFDF7 100%)}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,27,58,.06)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-ico{width:42px;height:42px;border-radius:13px;box-shadow:0 3px 8px rgba(11,27,58,.18);flex-shrink:0}
+.brand-name{display:block;font-size:16px;font-weight:900;line-height:1.1;white-space:nowrap}
+.brand-sub{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0284C7}
+.pill-btn{border:none;border-radius:999px;background:#0B1B3A;color:#fff;padding:10px 14px;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+main{max-width:520px;margin:0 auto;padding:12px 16px 40px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:20px 18px 18px;background:linear-gradient(160deg,#1FAEF2 0%,#45C4FF 46%,#9BE3FF 100%);color:#fff;box-shadow:0 18px 40px -18px rgba(2,132,199,.7)}
+.hero-deco{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none}
+.hero-deco.d1{width:170px;height:170px;top:-70px;right:-50px}
+.hero-deco.d2{width:90px;height:90px;top:95px;left:-40px;background:rgba(255,225,77,.23)}
+.hero-deco.d3{width:130px;height:130px;bottom:-55px;right:-35px;background:rgba(11,27,58,.10)}
+.hero>*{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(11,27,58,.88);color:#FFE14D;font-weight:900;font-size:11px;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+.hero h1{margin:12px 0 5px;font-size:38px;line-height:1;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(11,27,58,.18)}
+.hero p{margin:0 0 8px;font-size:15px;line-height:1.36;max-width:330px;color:#F4FBFF;font-weight:600}
+.chars{display:flex;justify-content:center;gap:12px;margin:6px 0 12px}
+.char-card{position:relative;width:43%;max-width:188px;background:#FFF9E9;border:4px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 22px -8px rgba(11,27,58,.35);padding:0}
+.char-card.tilt-l{transform:rotate(-2.5deg)}
+.char-card.tilt-r{transform:rotate(2.5deg)}
+.char-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.char-name{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#FFE14D;color:#0B1B3A;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;border:2px solid #fff;white-space:nowrap}
+.cta{display:block;width:100%;border:none;border-radius:18px;background:#FFE14D;color:#0B1B3A;padding:16px;font-size:17px;font-weight:900;box-shadow:0 6px 0 #D9A400;cursor:pointer}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #D9A400}
+.hero-note{text-align:center;font-size:11.5px;font-weight:800;color:#EAF9FF;margin-top:10px;letter-spacing:.02em}
+.ep-card{margin-top:18px;background:#fff;border-radius:26px;padding:10px;box-shadow:0 14px 30px -16px rgba(11,27,58,.35);cursor:pointer}
+.ep-thumb{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#0B1B3A}
+.ep-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:#FFE14D;color:#0B1B3A;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+.ep-tag{position:absolute;top:10px;left:10px;background:#0B1B3A;color:#FFE14D;font-size:10.5px;font-weight:900;padding:5px 10px;border-radius:999px;letter-spacing:.06em}
+.ep-time{position:absolute;top:10px;right:10px;background:rgba(11,27,58,.82);color:#fff;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px}
+.ep-body{padding:12px 8px 8px}
+.ep-kicker{color:#0284C7;font-weight:900;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.ep-body h2{margin:2px 0 4px;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.ep-body p{margin:0 0 12px;font-size:14px;line-height:1.45;color:#43536b}
+.btn-dark{display:block;width:100%;border:none;border-radius:16px;background:#0B1B3A;color:#fff;padding:14px;font-size:15.5px;font-weight:900;cursor:pointer}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:24px 2px 12px}
+.sec-head h2{margin:0;font-size:22px;font-weight:900}
+.soon-pill{font-size:11px;font-weight:900;color:#0369A1;background:#D6F1FF;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:140px;border:none;border-radius:22px;padding:14px 12px 12px;cursor:pointer;box-shadow:0 8px 18px -10px rgba(11,27,58,.25);transition:transform .15s;position:relative}
+.cat-card:active{transform:scale(.97)}
+.cat-card .ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:8px}
+.cat-name{font-size:17px;font-weight:900;line-height:1.1}
+.cat-desc{font-size:12.5px;font-weight:700;opacity:.74;margin-top:3px;line-height:1.25}
+.cat-foot{margin-top:auto;padding-top:8px;font-size:11px;font-weight:900;opacity:.9}
+.cat-card.locked .ico{background:rgba(255,255,255,.55)}
+.pass-card{margin-top:22px;border-radius:24px;padding:16px;background:linear-gradient(135deg,#0B1B3A,#1E3A8A);color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px -16px rgba(11,27,58,.75)}
+.pass-emoji{font-size:30px;flex-shrink:0}
+.pass-copy{flex:1;min-width:0}
+.pass-copy h3{margin:0 0 2px;font-size:16px;font-weight:900;line-height:1.15}
+.pass-copy p{margin:0;font-size:12.5px;color:#C7D2FE;line-height:1.3}
+.btn-yellow{margin-left:auto;border:none;border-radius:14px;background:#FFE14D;color:#0B1B3A;padding:11px 12px;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap}
+footer{margin-top:26px;text-align:center;font-size:11.5px;color:#64748b;line-height:1.65;padding-bottom:env(safe-area-inset-bottom)}
+footer b{color:#334155}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(6,18,40,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.sheet{position:relative;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#FFFDF7;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .24s ease}
+@keyframes sheetUp{from{transform:translateY(44px);opacity:.4}to{transform:none;opacity:1}}
+.close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:none;border-radius:50%;background:#EEF2F7;color:#0B1B3A;font-size:24px;font-weight:700;line-height:1;cursor:pointer;z-index:2}
+.video-modal{align-items:center}
+.video-sheet{background:#0B1B3A;color:#fff;border-radius:24px;margin:10px;padding:10px 10px 18px;max-width:460px;width:calc(100% - 20px);max-height:94vh}
+.video-sheet .close{background:rgba(255,255,255,.16);color:#fff}
+#player{display:block;width:auto;max-width:100%;height:68vh;max-height:68vh;margin:0 auto;border-radius:16px;background:#000}
+.video-meta{padding:12px 8px 0;text-align:center}
+.video-meta h3{margin:0;font-size:19px;font-weight:900}
+.video-meta p{margin:4px 0 0;color:#B8C4D9;font-size:12.5px;font-weight:700}
+.ended-tip{display:none;margin:10px 8px 0;background:#1E3A8A;border-radius:16px;padding:12px;text-align:center}
+.ended-tip.show{display:block}
+.ended-tip p{margin:0 0 8px;font-size:13.5px;font-weight:800;color:#FFE14D}
+.ended-tip button{border:none;border-radius:12px;background:#FFE14D;color:#0B1B3A;padding:10px 14px;font-weight:900;font-size:13px;cursor:pointer}
+.pay-sheet{text-align:center;padding-top:28px}
+.grabber{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:#CBD5E1}
+.pay-emoji{font-size:40px;line-height:1}
+.pay-sheet h2{margin:8px 0 4px;font-size:24px;font-weight:900}
+.pay-sub{margin:0 auto 12px;max-width:330px;font-size:14px;line-height:1.4;color:#52627a}
+.pay-sub b{color:#0B1B3A}
+.price{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.price .cur{font-size:26px;vertical-align:super;margin-right:2px}
+.price .usd{font-size:15px;color:#64748b;margin-left:6px;letter-spacing:0}
+.once{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:12.5px;font-weight:900}
+.perks{list-style:none;margin:14px auto 16px;padding:0;display:inline-flex;flex-direction:column;gap:7px;text-align:left;font-size:13.5px;font-weight:700;color:#334155}
+.pay-methods{display:grid;gap:9px}
+.pay-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:2px solid #E2E8F0;border-radius:16px;background:#fff;color:#0B1B3A;font-size:15px;font-weight:900;cursor:pointer}
+.pay-btn:active{background:#F1F5F9}
+.pay-note{margin:12px 0 0;min-height:18px;font-size:12px;line-height:1.45;color:#64748b}
+.demo-link{margin-top:10px;border:none;background:none;color:#0284C7;font-size:12px;font-weight:800;text-decoration:underline;cursor:pointer}
+.lesson-sheet h2{margin:0 0 4px;font-size:24px;font-weight:900}
+.lesson-sheet>p{margin:0;color:#52627a;font-size:14px;line-height:1.4}
+.lesson-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.lesson-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid #EEF2F7;border-radius:18px;background:#fff}
+.lr-num{width:38px;height:38px;border-radius:50%;background:#FFE14D;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0}
+.lr-info{flex:1;text-align:left;min-width:0}
+.lr-info b{display:block;font-size:15px;font-weight:900}
+.lr-info span{display:block;font-size:12px;font-weight:700;color:#64748b}
+.lr-play{border:none;border-radius:12px;background:#0B1B3A;color:#fff;padding:10px 13px;font-size:13px;font-weight:900;cursor:pointer}
+.lesson-row.locked{opacity:.65}
+.lesson-row.locked .lr-num{background:#E2E8F0}
+.lr-lock{font-size:18px}
+.install-sheet h2{margin:0 0 6px;font-size:22px;font-weight:900}
+.install-sheet p{margin:0 0 10px;color:#52627a;font-size:14px;line-height:1.4}
+.install-step{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:#F1F8FF;margin-bottom:8px;font-size:13.5px;font-weight:600;line-height:1.4}
+.install-step b{display:block;font-weight:900}
+.install-step .n{font-size:20px;flex-shrink:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);z-index:200;max-width:88%;background:#0B1B3A;color:#fff;font-size:13px;font-weight:800;padding:12px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:all .25s;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:360px){.hero h1{font-size:34px}.brand-sub{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icon-192.png" alt="" class="brand-ico">
+    <div><span class="brand-name">Lekòl Ti Kreyòl</span><span class="brand-sub">Aprann Kreyòl nan plezi</span></div>
+  </div>
+  <button type="button" id="installTop" class="pill-btn">Enstale</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-deco d1"></div><div class="hero-deco d2"></div><div class="hero-deco d3"></div>
+    <span class="eyebrow">✦ Alfabè Kreyòl • Epizòd 1</span>
+    <h1>Bonjou, timoun!</h1>
+    <p>Vini pou w aprann alfabèt kreyòl la ak <b>Tifi</b> ak <b>Ti Gason</b>!</p>
+    <div class="chars">
+      <div class="char-card tilt-l"><img src="tifi.png" alt="Tifi"><span class="char-name">Tifi</span></div>
+      <div class="char-card tilt-r"><img src="tigason.png" alt="Ti Gason"><span class="char-name">Ti Gason</span></div>
+    </div>
+    <button type="button" class="cta" id="heroPlay">▶ Kòmanse leson 1 — Gratis</button>
+    <div class="hero-note">30 segond • Vwa kreyòl • Sous-tit angle</div>
+  </section>
+
+  <section class="ep-card" id="epCard" role="button" aria-label="Gade epizòd 1">
+    <div class="ep-thumb">
+      <img src="ep1_poster.jpg" alt="Tifi ak kat A la nan men l">
+      <div class="play-badge">▶</div>
+      <span class="ep-tag">EPIZÒD 1</span>
+      <span class="ep-time">0:30</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-kicker">Alfabè</div>
+      <h2>A, B, Ch, D, E</h2>
+      <p>Aprann premye senk lèt alfabèt kreyòl la: A tankou Ayiti, B tankou bannann, Ch tankou chodyè, D tankou dòdò, E tankou eko.</p>
+      <button type="button" class="btn-dark" id="epPlay">▶ Gade epizòd 1</button>
+    </div>
+  </section>
+
+  <div class="sec-head"><h2>Leson yo</h2><span class="soon-pill">Pou tout timoun</span></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="pass-card" id="passCard">
+    <div class="pass-emoji">🌟</div>
+    <div class="pass-copy"><h3>Debloke tout videyo yo</h3><p>Yon sèl peman <b>2,49 $ USD</b> • Aksè pou tout tan</p></div>
+    <button type="button" class="btn-yellow" id="openPay">2,49 $</button>
+  </section>
+
+  <footer><b>Lekòl Ti Kreyòl</b> • Vèsyon demo 0.1<br>Alfabè • Chif • Jou ak Semèn • Fwi • Legim • plis ankò<br>© 2026 Lekòl Ti Kreyòl</footer>
+</main>
+
+<div class="modal video-modal" id="videoModal" aria-hidden="true">
+  <div class="sheet video-sheet">
+    <button type="button" class="close" data-close aria-label="Fèmen">×</button>
+    <video id="player" controls playsinline preload="metadata" poster="ep1_poster.jpg">
+      <source src="ep1_small.mp4" type="video/mp4">
+      Browser ou pa ka gade videyo sa a.
+    </video>
+    <div class="video-meta"><h3>Epizòd 1 • A, B, Ch, D, E</h3><p>Alfabè • 0:30 • Sous-tit angle</p></div>
+    <div class="ended-tip" id="endedTip"><p>🎉 Bravo! Ou fin gade Epizòd 1.</p><button type="button" id="afterPay">Peye 2,49 $ pou plis leson</button></div>
+  </div>
+</div>
+
+<div class="modal" id="payModal" aria-hidden="true">
+  <div class="sheet pay-sheet">
+    <div class="grabber"></div>
+    <button type="button" class="close" data-close aria-label="Fèmen">×</button>
+    <div class="pay-emoji">🔓</div>
+    <h2>Debloke tout leson yo</h2>
+    <p class="pay-sub" id="payContext">Aprann san limit sou telefòn oswa tablèt la. Tout videyo yo louvri pou tout tan.</p>
+    <div class="price"><span class="cur">$</span>2,49<span class="usd">USD</span></div>
+    <div class="once">Yon sèl peman • Pa gen abònman</div>
+    <ul class="perks">
+      <li>✓ Tout videyo yo sou telefòn ou</li>
+      <li>✓ Alfabè, chif, jou, fwi, legim…</li>
+      <li>✓ Nouvo leson chak semèn</li>
+    </ul>
+    <div class="pay-methods">
+      <button type="button" class="pay-btn" data-pay="MonCash"><span>📱</span>MonCash</button>
+      <button type="button" class="pay-btn" data-pay="NatCash"><span>💚</span>NatCash</button>
+      <button type="button" class="pay-btn" data-pay="Kat bankè"><span>💳</span>Kat bankè</button>
+    </div>
+    <p class="pay-note" id="payNote">Chwazi yon metòd peman pou kontinye.</p>
+    <button type="button" class="demo-link" id="demoUnlock">Mòd demo : debloke tout leson yo</button>
+  </div>
+</div>
+
+<div class="modal" id="lessonModal" aria-hidden="true">
+  <div class="sheet lesson-sheet">
+    <div class="grabber"></div>
+    <button type="button" class="close" data-close aria-label="Fèmen">×</button>
+    <h2>🔤 Alfabè</h2>
+    <p>Alfabèt kreyòl la gen 5 leson. Leson 1 a gratis; lòt yo ap vini byento.</p>
+    <ul class="lesson-list">
+      <li class="lesson-row"><span class="lr-num">1</span><div class="lr-info"><b>A, B, Ch, D, E</b><span>0:30 • Gratis</span></div><button type="button" class="lr-play" id="lessonPlay">▶ Gade</button></li>
+      <li class="lesson-row locked"><span class="lr-num">2</span><div class="lr-info"><b>F, G, H, I, J</b><span>Byento</span></div><span class="lr-lock">🔒</span></li>
+      <li class="lesson-row locked"><span class="lr-num">3</span><div class="lr-info"><b>K, L, M, N, O</b><span>Byento</span></div><span class="lr-lock">🔒</span></li>
+      <li class="lesson-row locked"><span class="lr-num">4</span><div class="lr-info"><b>P, R, S, T, OU</b><span>Byento</span></div><span class="lr-lock">🔒</span></li>
+      <li class="lesson-row locked"><span class="lr-num">5</span><div class="lr-info"><b>V, W, X, Y, Z</b><span>Byento</span></div><span class="lr-lock">🔒</span></li>
+    </ul>
+    <p class="pay-note">Achte yon sèl fwa pou 2,49 $ epi debloke tout videyo yo.</p>
+    <button type="button" class="btn-dark" id="lessonPay" style="margin-top:10px">Debloke tout leson yo — 2,49 $</button>
+  </div>
+</div>
+
+<div class="modal" id="installModal" aria-hidden="true">
+  <div class="sheet install-sheet">
+    <div class="grabber"></div>
+    <button type="button" class="close" data-close aria-label="Fèmen">×</button>
+    <h2>📲 Enstale Lekòl Ti Kreyòl</h2>
+    <p>Mete app la sou ekran telefòn ou; l ap louvri tankou yon vrè aplikasyon.</p>
+    <div class="install-step"><span class="n">🤖</span><div><b>Sou Android (Chrome)</b>Peze 3 ti pwen anwo adrès la, epi chwazi « Install app » oswa « Add to Home screen ».</div></div>
+    <div class="install-step"><span class="n">🍎</span><div><b>Sou iPhone (Safari)</b>Peze bouton Share a, epi chwazi « Add to Home Screen ».</div></div>
+    <div class="install-step"><span class="n">💬</span><div><b>Si w louvri l nan WhatsApp</b>Peze 3 ti pwen anwo a epi chwazi « Louvri nan Chrome » ou « Safari » an premye.</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var toastTimer = null;
+  function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+
+  var CATS = [
+    {id:"alfabe", emoji:"🔤", name:"Alfabè", desc:"A, B, Ch, D, E...", bg:"#E0F2FE", ink:"#075985", foot:"▶ 1 leson gratis", live:true},
+    {id:"chif", emoji:"🔢", name:"Chif", desc:"0 a 20", bg:"#FEF3C7", ink:"#92400E", foot:"🔒 Byento"},
+    {id:"jou", emoji:"📅", name:"Jou ak Semèn", desc:"Lendi, Madi, Mèkredi...", bg:"#DCFCE7", ink:"#166534", foot:"🔒 Byento"},
+    {id:"mwa", emoji:"🌙", name:"Mwa yo", desc:"Janvye a Desanm", bg:"#EDE9FE", ink:"#5B21B6", foot:"🔒 Byento"},
+    {id:"fwi", emoji:"🥭", name:"Fwi", desc:"Mango, bannann, kachiman...", bg:"#FFEDD5", ink:"#9A3412", foot:"🔒 Byento"},
+    {id:"legim", emoji:"🥬", name:"Legim", desc:"Kawòt, pwa, tomat...", bg:"#D1FAE5", ink:"#065F46", foot:"🔒 Byento"},
+    {id:"bet", emoji:"🐓", name:"Bèt yo", desc:"Bèf, kabrit, poul...", bg:"#FFE4E6", ink:"#9F1239", foot:"🔒 Byento"},
+    {id:"kos", emoji:"🧒", name:"Kò mwen", desc:"Tèt, men, pye, zye...", bg:"#CFFAFE", ink:"#155E75", foot:"🔒 Byento"}
+  ];
+
+  var grid = $("#grid");
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cat-card" + (c.live ? "" : " locked");
+    b.style.background = c.bg;
+    b.style.color = c.ink;
+    b.innerHTML = '<span class="ico">' + c.emoji + '</span><span class="cat-name">' + c.name + '</span><span class="cat-desc">' + c.desc + '</span><span class="cat-foot">' + c.foot + '</span>';
+    b.addEventListener("click", function(){
+      if(c.id === "alfabe"){ openModal("lessonModal"); }
+      else { openPay(c.name); }
+    });
+    grid.appendChild(b);
+  });
+
+  var paid = false;
+  try { paid = localStorage.getItem("lekol_paid") === "1"; } catch(e){}
+  function renderPaid(){
+    if(!paid) return;
+    var pc = $("#passCard");
+    if(pc){ pc.innerHTML = '<div class="pass-emoji">✅</div><div class="pass-copy"><h3>Tout leson yo debloke (demo)</h3><p>Mèsi! Nan app final la peman an ap fèt ak MonCash, NatCash oswa kat.</p></div>'; }
+  }
+  renderPaid();
+
+  function openModal(id){
+    var m = document.getElementById(id);
+    if(!m) return;
+    m.classList.add("open");
+    m.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(m){
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    var v = m.querySelector("video");
+    if(v){ try { v.pause(); } catch(e){} }
+    if(m.id === "videoModal"){ $("#endedTip").classList.remove("show"); }
+  }
+  $$(".modal").forEach(function(m){
+    m.addEventListener("click", function(e){ if(e.target === m) closeModal(m); });
+    m.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ closeModal(m); }); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ $$(".modal.open").forEach(function(m){ closeModal(m); }); }
+  });
+
+  var player = $("#player");
+  function playEpisode(){
+    openModal("videoModal");
+    try { player.currentTime = 0; } catch(e){}
+    var p = player.play();
+    if(p && p.catch){ p.catch(function(){ /* user can press play */ }); }
+  }
+  $("#heroPlay").addEventListener("click", playEpisode);
+  $("#epPlay").addEventListener("click", function(e){ e.stopPropagation(); playEpisode(); });
+  $("#epCard").addEventListener("click", playEpisode);
+  $("#lessonPlay").addEventListener("click", function(){ closeModal($("#lessonModal")); playEpisode(); });
+  player.addEventListener("ended", function(){ $("#endedTip").classList.add("show"); });
+  $("#afterPay").addEventListener("click", function(){ closeModal($("#videoModal")); openPay(""); });
+
+  var payNote = $("#payNote");
+  function openPay(name){
+    var ctx = $("#payContext");
+    if(name){ ctx.innerHTML = 'Pou gen aksè ak <b>' + name + '</b> ak tout lòt leson yo. Yon sèl peman, aksè pou tout tan.'; }
+    else { ctx.innerHTML = 'Aprann san limit sou telefòn oswa tablèt la. Tout videyo yo louvri pou tout tan.'; }
+    payNote.innerHTML = (paid ? '✅ Ou deja gen tout leson yo nan mòd demo a.' : 'Chwazi yon metòd peman pou kontinye.');
+    openModal("payModal");
+  }
+  $("#openPay").addEventListener("click", function(){ openPay(""); });
+  $("#lessonPay").addEventListener("click", function(){ closeModal($("#lessonModal")); openPay("Alfabè"); });
+
+  $$("[data-pay]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = b.getAttribute("data-pay");
+      payNote.innerHTML = '💳 <b>' + m + '</b> : peman an ap aktive nan vèsyon final la. Sa a se yon vèsyon demo — pa gen okenn peman reyèl.';
+    });
+  });
+  $("#demoUnlock").addEventListener("click", function(){
+    paid = true;
+    try { localStorage.setItem("lekol_paid","1"); } catch(e){}
+    closeModal($("#payModal"));
+    renderPaid();
+    toast("✅ Mòd demo : tout leson yo debloke");
+  });
+
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
+  $("#installTop").addEventListener("click", function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
+    } else {
+      openModal("installModal");
+    }
+  });
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>
